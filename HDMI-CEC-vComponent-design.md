@@ -277,7 +277,33 @@ hdmicec:
           number_children: 0
           
 ```
+## vComponent Proposed changes:
 
+- **Enhanced HDMI CEC HAL Interface Test**:
+  The HDMI CEC HAL interface test will be improved to include support for a virtual component that can be utilized within a virtual device to emulate a real device with HDMI CEC capabilities.
+
+- **Current Support and Enhancement**:
+  The current implementation of `rdk-halif-test-hdmi_cec` provides a skeleton (stubbed out) version of the interface defined in `rdk-halif-hdmi_cec`. This implementation will be enhanced to include a virtual component that accurately mimics the operations of a real HDMI CEC-enabled device.
+
+- **Default Implementation**:
+  The Virtual Component (vComponent) implementation will replace the existing skeleton implementation as the default, providing a more realistic emulation of a real device.
+
+- **Common Virtual Component Interface**:
+  A standardized interface for the Virtual Component will be established, including Initialize and Deinitialize methods. This interface will ensure consistent initialization and cleanup processes for the virtual component.
+
+- **Separate Binary for Virtual Component**:
+  The Virtual Component will be compiled and built as a separate binary (shared library). This modular approach allows for easy integration and management within the virtual device environment.
+
+- **Virtual Device Composition**:
+  A Virtual Device (vDevice) will consist of one or more vComponents, enabling a comprehensive test setup. This structure allows for the emulation of complex device networks and interactions.
+
+- **Initialization with YAML Configuration**:
+  When the vComponent process is initiated, the `vComponent_HdmiCec_Initialize` method will be called, and a YAML configuration file will be passed using the '-p' parameter. This configuration file defines the setup and properties of the emulated devices.
+  
+  Example command to start the vComponent process with a configuration file:
+  ```shell
+  ./run -p tv_panel_5_devices.yaml
+  ```
 The vComponent on loading the profile, creates an internal map for the device network and auto allocate HDMI CEC physical and logical addresses. This makes it easier to manage user triggers using the Friendly Name of the device.
 
 For the above example sink profile, the expected physical and logical address allocation would be as below.
