@@ -11,12 +11,21 @@
 
 ## Setup Instructions
 
-### 1. Install `pyCEC`
+### 1. Ensure libcec is Installed:
+
+First, make sure that libcec is installed on your Raspberry Pi. You can install it using the following commands:
+
+```bash
+sudo apt-get update
+sudo apt-get install libcec-dev cec-utils
+```
+
+### 2. Install `pyCEC`
 
 First, you'll need to install `pyCEC` using pip. Open a terminal and run:
 
 ```bash
-pip install pycec
+pip3 install cec
 ```
 ### 2. Verify CEC Availability
 
