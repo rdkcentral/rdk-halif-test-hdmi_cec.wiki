@@ -6,7 +6,7 @@
 
 ## Prerequisites
 
-- **Hardware:** Raspberry Pi or another device with HDMI CEC capabilities.
+- **Hardware:** Raspberry Pi4.
 - **Software:** Python 3.x, `pyCEC` library, and `cec-utils`.
 
 ## Setup Instructions
