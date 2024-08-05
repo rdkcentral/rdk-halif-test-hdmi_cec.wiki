@@ -516,7 +516,32 @@ hdmicec:
 
 ## Validating L3 Tests using validation profile
 
-Level 3 tests validate end-to-end functionality for a specific feature. In case of HDMI CEC L3 tests, when user triggers a command message the test can vaildate the callback data that is received through the HdmiCec Receive callback. For this, the validation profile and the actual profile shall be linked in a way they can be used to validate a particular test. For e.g, when the user triggers ActiveSource command through control plane, the yaml payload consists of Device Names as the primary handles, but the Receive callbacks that are generated as response for the commands contain raw cec data buffer that follow the HDMI CEC Specifications. This means, the L3 test will only have logical and physical addresses. The validation profile yaml can contain specific payload information to calidate against for a particualar test which corresponds to a selected main profile. In other words, tv_panel_5_devices.yaml profile will have a corresponding tv_panel_5_devices_vp.yaml.
+## Level 3 Tests for HDMI CEC
+
+Level 3 tests are designed to validate the end-to-end functionality of specific features. In the context of HDMI CEC (Consumer Electronics Control) Level 3 tests, the focus is on ensuring that the complete functionality works as expected when commands are triggered by the user.
+
+### Testing Process
+
+1. **User-Triggered Commands**:
+   When a command message, such as `ActiveSource`, is triggered by the user, the test validates the entire communication flow, from the command initiation to the reception of the callback data.
+
+2. **Validation of Received Callbacks**:
+   The test verifies the callback data received through the `HdmiCecReceive` callback. This involves comparing the actual CEC data against expected results. The validation is crucial to ensure that the system responds correctly to the triggered commands.
+
+3. **Profile Linking**:
+   To effectively validate the test, the validation profile and the actual profile need to be linked. The profiles are used to define and check the expected behavior of the system during the test.
+
+   - **Profiles Overview**:
+     - **Actual Profile**: Defines the configuration of the devices and their interactions within the HDMI CEC network. For example, `tv_panel_5_devices.yaml` provides details on the devices in the setup.
+     - **Validation Profile**: Contains the expected payload information and validation criteria for the test. It corresponds to the actual profile and is used to check that the system's responses align with expected results. For example, `tv_panel_5_devices_vp.yaml` would contain the validation details for the `tv_panel_5_devices.yaml` profile.
+
+4. **Data Handling**:
+   - **Command Payload**: The YAML payload for the command typically consists of device names as primary handles.
+   - **Callback Data**: The `HdmiCecReceive` callback returns raw CEC data buffers that adhere to HDMI CEC specifications. This means that the actual test validation relies on logical and physical addresses rather than device names.
+
+5. **Validation Example**:
+   When an `ActiveSource` command is issued through the control plane, the test checks that the response, as indicated by the raw CEC data, matches the expected results defined in the validation profile. The raw CEC data should correspond to the predefined criteria specified in the validation profile.
+
 
 An example validation yaml for a particular profile.
 
