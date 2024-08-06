@@ -162,34 +162,34 @@ Use the TV remote to change HDMI source.
 
 | Message Raw Payload | Sender | Receiver | CEC Command | Parameters | Intended Functionality |
 | --- | --- | --- | --- | --- | --- |
-| \`0f:80:10:00:20:00\` | Broadcast | TV  | Routing Change | \`10:00\` (source), \`20:00\` (destination) | Requests routing change from source at physical address \`10:00\` to \`20:00\` |
-| \`0f:a0:08:00:46:00:13:00:10:00:50:50:00:00:00:00\` | Broadcast | TV  | Vendor Command With ID | \`08:00:46:00:13:00:10:00:50:50:00:00:00:00\` | Vendor-specific command with proprietary data |
-| \`bf:84:20:00:04\` | Broadcast | Audio System | Report Physical Address | \`20:00\` (physical address), \`04\` (Playback 1) | Reports physical address \`20:00\` of a device of type \`Playback 1\` to the Audio System |
-| \`bf:87:00:0c:e7\` | Broadcast | Audio System | Device Vendor ID | \`00:0c:e7\` (vendor ID) | Reports vendor ID \`00:0c:e7\` of a device to the Audio System |
-| \`bf:82:20:00\` | Broadcast | Audio System | Routing Information | \`20:00\` (physical address) | Provides routing information, indicating the active source is at physical address \`20:00\` |
+| \`0f:80:10:00:20:00\` | TV | Broadcast  | Routing Change | \`10:00\` (source), \`20:00\` (destination) | Requests routing change from source at physical address \`10:00\` to \`20:00\` |
+| \`0f:a0:08:00:46:00:13:00:10:00:50:50:00:00:00:00\` | TV | Broadcast  | Vendor Command With ID | \`08:00:46:00:13:00:10:00:50:50:00:00:00:00\` | Vendor-specific command with proprietary data |
+| \`bf:84:20:00:04\` | PlaybackDevice3 | Broadcast | Report Physical Address | \`20:00\` (physical address), \`04\` (Playback 1) | Reports physical address \`20:00\` of a device of type \`Playback 1\` to the Audio System |
+| \`bf:87:00:0c:e7\` | PlaybackDevice3| Broadcast | Device Vendor ID | \`00:0c:e7\` (vendor ID) | Reports vendor ID \`00:0c:e7\` of a device to the Audio System |
+| \`bf:82:20:00\` | PlaybackDevice3 | Broadcast | Routing Information | \`20:00\` (physical address) | Provides routing information, indicating the active source is at physical address \`20:00\` |
 | \`5f:a0:08:00:46:00:0a:00\` | Audio System | TV  | Vendor Command With ID | \`08:00:46:00:0a:00\` | Vendor-specific command with proprietary data |
-| \`0f:86:20:00\` | Broadcast | TV  | Give Device Vendor ID | \`20:00\` (physical address) | Requests the vendor ID of the device at physical address \`20:00\` |
-| \`bf:87:00:0c:e7\` | Broadcast | Audio System | Device Vendor ID | \`00:0c:e7\` (vendor ID) | Reports vendor ID \`00:0c:e7\` of a device to the Audio System |
-| \`bf:82:20:00\` | Broadcast | Audio System | Routing Information | \`20:00\` (physical address) | Provides routing information, indicating the active source is at physical address \`20:00\` |
+| \`0f:86:20:00\` | TV | Broadcast  | Give Device Vendor ID | \`20:00\` (physical address) | Requests the vendor ID of the device at physical address \`20:00\` |
+| \`bf:87:00:0c:e7\` | PlaybackDevice 3 | Broadcast| Device Vendor ID | \`00:0c:e7\` (vendor ID) | Reports vendor ID \`00:0c:e7\` of a device to the Audio System |
+| \`bf:82:20:00\` | PlaybackDevice 3 | Broadcast | Routing Information | \`20:00\` (physical address) | Provides routing information, indicating the active source is at physical address \`20:00\` |
 
 ## General Chatter during idle condition
 
 | Message Raw Payload | Sender | Receiver | CEC Command | Parameters | Intended Functionality |
 | --- | --- | --- | --- | --- | --- |
 | 08:46 | TV (address `0`) | Playback Device 1 | Give OSD Name | \-  | Requests OSD name from Playback Device 1 |
-| b8:46 | Broadcast (`b`) | Playback Device 3 | Give OSD Name | \-  | Requests OSD name from Playback Device 3 |
-| b8:83 | Broadcast (`b`) | Playback Device 3 | Give Physical Address | \-  | Requests physical address from Playback Device 3 |
-| 08:8c | TV (address `0`) | Playback Device 1 | Give Device Vendor ID | \-  | Requests vendor ID from Playback Device 1 |
-| b8:83 | Broadcast (`b`) | Playback Device 3 | Give Physical Address | \-  | Requests physical address from Playback Device 3 |
-| 5f:87:08:00:46 | Broadcast (`f`) | Audio System (`5`) | Device Vendor ID | 08:00:46 | Reports vendor ID `08:00:46` of a device |
-| bf:87:00:0c:e7 | Broadcast (`f`) | Audio System (`5`) | Device Vendor ID | 00:0c:e7 | Reports vendor ID `00:0c:e7` of a device |
-| 0f:84:00:00:00 | Broadcast (`f`) | TV (`0`) | Report Physical Address | 00:00, 00 | Reports physical address `00:00` and device type |
-| 0f:87:08:00:46 | Broadcast (`f`) | TV (`0`) | Device Vendor ID | 08:00:46 | Reports vendor ID `08:00:46` of a device |
-| 0f:84:00:00:00 | Broadcast (`f`) | TV (`0`) | Report Physical Address | 00:00, 00 | Reports physical address `00:00` and device type |
-| 0f:87:08:00:46 | Broadcast (`f`) | TV (`0`) | Device Vendor ID | 08:00:46 | Reports vendor ID `08:00:46` of a device |
-| 5f:84:10:00:05 | Broadcast (`f`) | Audio System (`5`) | Report Physical Address | 10:00, 05 | Reports physical address `10:00` and device type |
-| 5f:87:08:00:46 | Broadcast (`f`) | Audio System (`5`) | Device Vendor ID | 08:00:46 | Reports vendor ID `08:00:46` of a device |
-| 5f:87:08:00:46 | Broadcast (`f`) | Audio System (`5`) | Device Vendor ID | 08:00:46 | Reports vendor ID `08:00:46` of a device |
+| b8:46 | Broadcast (`b`) | Playback Device 2 | Give OSD Name | \-  | Requests OSD name from Playback Device 3 |
+| b8:83 | Broadcast (`b`) | Playback Device 2 | Give Physical Address | \-  | Requests physical address from Playback Device 3 |
+| 08:8c | TV (address `0`) | Playback Device 2 | Give Device Vendor ID | \-  | Requests vendor ID from Playback Device 1 |
+| b8:83 | Broadcast (`b`) | Playback Device 2 | Give Physical Address | \-  | Requests physical address from Playback Device 3 |
+| 5f:87:08:00:46 | Audio System (`5`) | Broadcast (`f`) | Device Vendor ID | 08:00:46 | Reports vendor ID `08:00:46` of a device |
+| bf:87:00:0c:e7 | PlaybackDevice 3 | Broadcast (`f`) | Device Vendor ID | 00:0c:e7 | Reports vendor ID `00:0c:e7` of a device |
+| 0f:84:00:00:00 | TV (`0`) | Broadcast (`f`) | Report Physical Address | 00:00, 00 | Reports physical address `00:00` and device type |
+| 0f:87:08:00:46 | TV (`0`) | Broadcast (`f`) | Device Vendor ID | 08:00:46 | Reports vendor ID `08:00:46` of a device |
+| 0f:84:00:00:00 | TV (`0`) | Broadcast (`f`) | Report Physical Address | 00:00, 00 | Reports physical address `00:00` and device type |
+| 0f:87:08:00:46 | TV (`0`) | Broadcast (`f`) | Device Vendor ID | 08:00:46 | Reports vendor ID `08:00:46` of a device |
+| 5f:84:10:00:05 | Audio System (`5`) | Broadcast (`f`) | Report Physical Address | 10:00, 05 | Reports physical address `10:00` and device type |
+| 5f:87:08:00:46 | Audio System (`5`) | Broadcast (`f`) | Device Vendor ID | 08:00:46 | Reports vendor ID `08:00:46` of a device |
+| 5f:87:08:00:46 | Audio System (`5`) | Broadcast (`f`) | Device Vendor ID | 08:00:46 | Reports vendor ID `08:00:46` of a device |
 
 ## Scenario 2: Press standby using TV Remote
 
@@ -202,52 +202,52 @@ Use the TV remote to change HDMI source.
 
 | Message Raw Payload | Sender | Receiver | CEC Command | Parameters | Intended Functionality |
 | --- | --- | --- | --- | --- | --- |
-| bf:84:20:00:04 | Broadcast (`f`) | Broadcast (`f`) | `Report Physical Address` | 20:00:04 | Reports physical address 20:00 with device type 4 |
-| bf:87:00:0c:e7 | Broadcast (`f`) | Broadcast (`f`) | `Device Vendor ID` | 00:0c:e7 | Reports vendor ID 00:0c:e7 |
-| b8:83 | Unregistered (`b`) | Broadcast (`f`) | `Give Physical Address` | \-  | Requests physical address from all devices |
-| b8:83 | Unregistered (`b`) | Broadcast (`f`) | `Give Physical Address` | \-  | Requests physical address from all devices |
+| bf:84:20:00:04 | PlaybackDevice 3 | Broadcast (`f`) | `Report Physical Address` | 20:00:04 | Reports physical address 20:00 with device type 4 |
+| bf:87:00:0c:e7 | PlaybackDevice 3 | Broadcast (`f`) | `Device Vendor ID` | 00:0c:e7 | Reports vendor ID 00:0c:e7 |
+| b8:83 |PlaybackDevice 3 | PlaybackDevice 2 | `Give Physical Address` | \-  | Requests physical address from all devices |
+| b8:83 | PlaybackDevice 3 | PlaybackDevice 2 | `Give Physical Address` | \-  | Requests physical address from all devices |
 | 0f:84:00:00:00 | TV (`0`) | Broadcast (`f`) | `Report Physical Address` | 00:00:00 | Reports physical address 00:00 with device type 0 |
 | 0f:87:08:00:46 | TV (`0`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
 | 0f:80:00:00:20:00 | TV (`0`) | Broadcast (`f`) | `Routing Change` | 00:00:20:00 | Reports routing change from 00:00 to 20:00 |
-| b8:83 | Unregistered (`b`) | Broadcast (`f`) | `Give Physical Address` | \-  | Requests physical address from all devices |
-| bf:84:20:00:04 | Broadcast (`f`) | Broadcast (`f`) | `Report Physical Address` | 20:00:04 | Reports physical address 20:00 with device type 4 |
-| bf:87:00:0c:e7 | Broadcast (`f`) | Broadcast (`f`) | `Device Vendor ID` | 00:0c:e7 | Reports vendor ID 00:0c:e7 |
+| b8:83 | PlaybackDevice 3 | PlaybackDevice 2 | `Give Physical Address` | \-  | Requests physical address from all devices |
+| bf:84:20:00:04 | PlaybackDevice 3 | Broadcast (`f`) | `Report Physical Address` | 20:00:04 | Reports physical address 20:00 with device type 4 |
+| bf:87:00:0c:e7 | PlaybackDevice 3 | Broadcast (`f`) | `Device Vendor ID` | 00:0c:e7 | Reports vendor ID 00:0c:e7 |
 | 0f:a0:08:00:46:00:04:00:01 | TV (`0`) | Broadcast (`f`) | `Vendor Command with ID` | 08:00:46:00:04:00:01 | Provides vendor-specific information |
-| bf:82:20:00 | Broadcast (`f`) | Broadcast (`f`) | `Feature Abort` | 20:00 | Reports feature abort for the given opcode |
+| bf:82:20:00 | PlaybackDevice 3 | Broadcast (`f`) | `Feature Abort` | 20:00 | Reports feature abort for the given opcode |
 | 0f:84:00:00:00 | TV (`0`) | Broadcast (`f`) | `Report Physical Address` | 00:00:00 | Reports physical address 00:00 with device type 0 |
 | 0f:a0:08:00:46:00:13:00:10:00:50:50:00:00:00:00 | TV (`0`) | Broadcast (`f`) | `Vendor Command with ID` | 08:00:46:00:13:00:10:00:50:50:00:00:00:00 | Provides vendor-specific information |
 | 0f:a0:08:00:46:00:08:00:00 | TV (`0`) | Broadcast (`f`) | `Vendor Command with ID` | 08:00:46:00:08:00:00 | Provides vendor-specific information |
 | 0f:87:08:00:46 | TV (`0`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
-| bf:87:00:0c:e7 | Broadcast (`f`) | Broadcast (`f`) | `Device Vendor ID` | 00:0c:e7 | Reports vendor ID 00:0c:e7 |
+| bf:87:00:0c:e7 | PlaybackDevice 3 | Broadcast (`f`) | `Device Vendor ID` | 00:0c:e7 | Reports vendor ID 00:0c:e7 |
 | 0f:a0:08:00:46:00:17:00:80 | TV (`0`) | Broadcast (`f`) | `Vendor Command with ID` | 08:00:46:00:17:00:80 | Provides vendor-specific information |
 | 0f:84:00:00:00 | TV (`0`) | Broadcast (`f`) | `Report Physical Address` | 00:00:00 | Reports physical address 00:00 with device type 0 |
 | 0f:87:08:00:46 | TV (`0`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
+| b8:83 | PlaybackDevice 3 | PlaybackDevice 2 | `Give Physical Address` | \-  | Requests physical address from all devices |
+| 08:83 | TV (`0`) | PlaybackDevice 2 | `Give Physical Address` | \-  | Requests physical address from all devices |
 | b8:83 | Unregistered (`b`) | Broadcast (`f`) | `Give Physical Address` | \-  | Requests physical address from all devices |
-| 08:83 | TV (`0`) | Broadcast (`f`) | `Give Physical Address` | \-  | Requests physical address from all devices |
-| b8:83 | Unregistered (`b`) | Broadcast (`f`) | `Give Physical Address` | \-  | Requests physical address from all devices |
-| 5f:84:10:00:05 | Broadcast (`f`) | Broadcast (`f`) | `Report Physical Address` | 10:00:05 | Reports physical address 10:00 with device type 5 |
-| 5f:84:10:00:05 | Broadcast (`f`) | Broadcast (`f`) | `Report Physical Address` | 10:00:05 | Reports physical address 10:00 with device type 5 |
-| 4f:84:10:00:04 | Playback Device (`4`) | Broadcast (`f`) | `Report Physical Address` | 10:00:04 | Reports physical address 10:00 with device type 4 |
-| 5f:87:08:00:46 | Broadcast (`f`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
-| b8:83 | Unregistered (`b`) | Broadcast (`f`) | `Give Physical Address` | \-  | Requests physical address from all devices |
-| 5f:84:10:00:05 | Broadcast (`f`) | Broadcast (`f`) | `Report Physical Address` | 10:00:05 | Reports physical address 10:00 with device type 5 |
-| 5f:87:08:00:46 | Broadcast (`f`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
-| 5f:87:08:00:46 | Broadcast (`f`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
-| b8:83 | Unregistered (`b`) | Broadcast (`f`) | `Give Physical Address` | \-  | Requests physical address from all devices |
+| 5f:84:10:00:05 | Audio System| Broadcast (`f`) | `Report Physical Address` | 10:00:05 | Reports physical address 10:00 with device type 5 |
+| 5f:84:10:00:05 | Audio System | Broadcast (`f`) | `Report Physical Address` | 10:00:05 | Reports physical address 10:00 with device type 5 |
+| 4f:84:10:00:04 | Playback Device 1 (`4`) | Broadcast (`f`) | `Report Physical Address` | 10:00:04 | Reports physical address 10:00 with device type 4 |
+| 5f:87:08:00:46 | Audio System | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
+| b8:83 | PlaybackDevice 3 | PlaybackDevice 2 | `Give Physical Address` | \-  | Requests physical address from all devices |
+| 5f:84:10:00:05 | Audio System | Broadcast (`f`) | `Report Physical Address` | 10:00:05 | Reports physical address 10:00 with device type 5 |
+| 5f:87:08:00:46 | Audio System | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
+| 5f:87:08:00:46 | Audio System) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
+| b8:83 | PlaybackDevice 3 | PlaybackDevice 2 | `Give Physical Address` | \-  | Requests physical address from all devices |
 | 0f:a0:08:00:46:f0:00:00 | TV (`0`) | Broadcast (`f`) | `Vendor Command with ID` | 08:00:46:f0:00:00 | Provides vendor-specific information |
-| 5f:87:08:00:46 | Broadcast (`f`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
+| 5f:87:08:00:46 | Audio System | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
 | 0f:a0:08:00:46:f0:00:00 | TV (`0`) | Broadcast (`f`) | `Vendor Command with ID` | 08:00:46:f0:00:00 | Provides vendor-specific information |
-| b8:83 | Unregistered (`b`) | Broadcast (`f`) | `Give Physical Address` | \-  | Requests physical address from all devices |
-| 4f:87:08:00:46 | Playback Device (`4`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
+| b8:83 | PlaybackDevice 3 | PlaybackDevice 2 | `Give Physical Address` | \-  | Requests physical address from all devices |
+| 4f:87:08:00:46 | Playback Device 1 (`4`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
 | 0f:a0:08:00:46:00:1e:00 | TV (`0`) | Broadcast (`f`) | `Vendor Command with ID` | 08:00:46:00:1e:00 | Provides vendor-specific information |
-| 08:83 | TV (`0`) | Broadcast (`f`) | `Give Physical Address` | \-  | Requests physical address from all devices |
-| 08:83 | TV (`0`) | Broadcast (`f`) | `Give Physical Address` | \-  | Requests physical address from all devices |
-| 4f:84:10:00:04 | Playback Device (`4`) | Broadcast (`f`) | `Report Physical Address` | 10:00:04 | Reports physical address 10:00 with device type 4 |
-| 4f:87:08:00:46 | Playback Device (`4`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
-| 4f:87:08:00:46 | Playback Device (`4`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
-| 4f:84:10:00:04 | Playback Device (`4`) | Broadcast (`f`) | `Report Physical Address` | 10:00:04 | Reports physical address 10:00 with device type 4 |
-| 4f:87:08:00:46 | Playback Device (`4`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
-| 4f:87:08:00:46 | Playback Device (`4`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
+| 08:83 | TV (`0`) | PlaybackDevice 2 | `Give Physical Address` | \-  | Requests physical address from all devices |
+| 08:83 | TV (`0`) | PlaybackDevice 2 | `Give Physical Address` | \-  | Requests physical address from all devices |
+| 4f:84:10:00:04 | Playback Device 1 (`4`) | Broadcast (`f`) | `Report Physical Address` | 10:00:04 | Reports physical address 10:00 with device type 4 |
+| 4f:87:08:00:46 | Playback Device 1 (`4`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
+| 4f:87:08:00:46 | Playback Device 1 (`4`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
+| 4f:84:10:00:04 | Playback Device 1 (`4`) | Broadcast (`f`) | `Report Physical Address` | 10:00:04 | Reports physical address 10:00 with device type 4 |
+| 4f:87:08:00:46 | Playback Device 1 (`4`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
+| 4f:87:08:00:46 | Playback Device 1 (`4`) | Broadcast (`f`) | `Device Vendor ID` | 08:00:46 | Reports vendor ID 08:00:46 |
 
 
 
@@ -255,30 +255,31 @@ Use the TV remote to change HDMI source.
 
 After leaving the system idle for a while, the audio system went into auto standby. From this state, by pressing standby button in the audio system front panel, the following messages can be observed
 
-| Sender | Receiver | CEC Command | Parameters | Intended Functionality |  
-|--------------------|--------------------|----------------------------|------------------------------|------------------------------------------------------|  
-| Unregistered (\`b\`) | Broadcast (\`f\`) | \`Give Physical Address\` | - | Requests physical address from all devices |  
-| Broadcast (\`f\`) | Broadcast (\`f\`) | \`Report Physical Address\` | 10:00:05 | Reports physical address 10:00 with device type 5 |  
-| TV (\`0\`) | Broadcast (\`f\`) | \`CEC Version\` | 1.4 | Indicates CEC version supported |  
-| Broadcast (\`f\`) | Broadcast (\`f\`) | \`Device Vendor ID\` | 08:00:46 | Reports vendor ID 08:00:46 |  
-| TV (\`0\`) | Broadcast (\`f\`) | \`Request Active Source\` | - | Requests active source |  
-| Playback Device (\`4\`) | Broadcast (\`f\`) | \`Report Physical Address\` | 10:00:04 | Reports physical address 10:00 with device type 4 |  
-| Broadcast (\`f\`) | Broadcast (\`f\`) | \`Set System Audio Mode\` | On | Sets system audio mode to on |  
-| Broadcast (\`f\`) | Broadcast (\`f\`) | \`Vendor Command with ID\` | 08:00:46:00:0a:00 | Provides vendor-specific information |  
-| Playback Device (\`4\`) | Broadcast (\`f\`) | \`Device Vendor ID\` | 08:00:46 | Reports vendor ID 08:00:46 |  
-| Broadcast (\`f\`) | Broadcast (\`f\`) | \`Device Vendor ID\` | 08:00:46 | Reports vendor ID 08:00:46 |  
-| TV (\`0\`) | Broadcast (\`f\`) | \`Vendor Command with ID\` | 08:00:46:00:04:00:01 | Provides vendor-specific information |  
-| Playback Device (\`4\`) | Broadcast (\`f\`) | \`Device Vendor ID\` | 08:00:46 | Reports vendor ID 08:00:46 |  
-| TV (\`0\`) | Broadcast (\`f\`) | \`Device Vendor ID\` | 08:00:46 | Reports vendor ID 08:00:46 |  
-| TV (\`0\`) | Broadcast (\`f\`) | \`Vendor Command with ID\` | 08:00:46:00:08:00:00 | Provides vendor-specific information |  
-| TV (\`0\`) | Broadcast (\`f\`) | \`Device Vendor ID\` | 08:00:46 | Reports vendor ID 08:00:46 |  
-| Unregistered (\`b\`) | Broadcast (\`f\`) | \`Give Physical Address\` | - | Requests physical address from all devices |  
-| TV (\`0\`) | Broadcast (\`f\`) | \`Vendor Command with ID\` | 08:00:46:00:08:00:00 | Provides vendor-specific information |  
-| TV (\`0\`) | Broadcast (\`f\`) | \`Vendor Command with ID\` | 08:00:46:00:08:00:00 | Provides vendor-specific information |  
-| Broadcast (\`f\`) | Broadcast (\`f\`) | \`Vendor Command with ID\` | 08:00:46:00:0a:00 | Provides vendor-specific information |  
-| Broadcast (\`f\`) | Broadcast (\`f\`) | \`Report Physical Address\` | 10:00:05 | Reports physical address 10:00 with device type 5 |  
-| Broadcast (\`f\`) | Broadcast (\`f\`) | \`Device Vendor ID\` | 08:00:46 | Reports vendor ID 08:00:46 |  
-| Broadcast (\`f\`) | Broadcast (\`f\`) | \`Device Vendor ID\` | 08:00:46 | Reports vendor ID 08:00:46 |  
-| Broadcast (\`f\`) | Broadcast (\`f\`) | \`Report Physical Address\` | 10:00:05 | Reports physical address 10:00 with device type 5 |  
-| Broadcast (\`f\`) | Broadcast (\`f\`) | \`Device Vendor ID\` | 08:00:46 | Reports vendor ID 08:00:46 |  
-| Broadcast (\`f\`) | Broadcast (\`f\`) | \`Device Vendor ID\` | 08:00:46 | Reports vendor ID 08:00:46 |
+| Message Raw Payload          | Sender                     | Receiver                   | CEC Command                     | Parameters                       | Intended Functionality                                           |
+|------------------------------|----------------------------|----------------------------|---------------------------------|----------------------------------|------------------------------------------------------------------|
+| b8:83                        | Playback Device 3 (`b`)    | Playback Device 3 (`8`)            | `Give Physical Address`         | -                                | Requests physical address from all devices                       |
+| 5f:84:10:00:05               | Audio System (`5`)         | Broadcast (`f`)            | `Report Physical Address`       | 10:00:05                         | Reports physical address 10:00 with device type 5                |
+| 08:46                        | TV    | Playback Device 2 (`8`)    | `Give OSD Name`                 | -                                | Requests the OSD name from the playback device                   |
+| 5f:87:08:00:46               | Audio System (`5`)         | Broadcast (`f`)            | `Device Vendor ID`              | 08:00:46                         | Reports vendor ID 08:00:46                                       |
+| 08:8c                        | TV (`0`)    | Playback Device 2 (`8`)    | `Give Device Vendor ID`         | -                                | Requests the vendor ID from the playback device                  |
+| 4f:84:10:00:04               | Playback Device 1 (`4`)    | Broadcast (`f`)            | `Report Physical Address`       | 10:00:04                         | Reports physical address 10:00 with device type 4                |
+| 5f:72:01                     | Audio System (`5`)         | Broadcast (`f`)            | `Set System Audio Mode`         | 01                               | Requests to turn on system audio mode                            |
+| 5f:a0:08:00:46:00:0a:00      | Audio System (`5`)         | Broadcast (`f`)            | `Vendor Command with ID`        | 08:00:46:00:0a:00                | Provides vendor-specific information                             |
+| 4f:87:08:00:46               | Playback Device 1 (`4`)    | Broadcast (`f`)            | `Device Vendor ID`              | 08:00:46                         | Reports vendor ID 08:00:46                                       |
+| 5f:87:08:00:46               | Audio System (`5`)         | Broadcast (`f`)            | `Device Vendor ID`              | 08:00:46                         | Reports vendor ID 08:00:46                                       |
+| 0f:a0:08:00:46:00:04:00:01   | TV (`0`)                   | Broadcast (`f`)            | `Vendor Command with ID`        | 08:00:46:00:04:00:01             | Provides vendor-specific information                             |
+| 4f:87:08:00:46               | Playback Device 1 (`4`)    | Broadcast (`f`)            | `Device Vendor ID`              | 08:00:46                         | Reports vendor ID 08:00:46                                       |
+| 0f:87:08:00:46               | TV (`0`)                   | Broadcast (`f`)            | `Device Vendor ID`              | 08:00:46                         | Reports vendor ID 08:00:46                                       |
+| 0f:a0:08:00:46:00:08:00:00   | TV (`0`)                   | Broadcast (`f`)            | `Vendor Command with ID`        | 08:00:46:00:08:00:00             | Provides vendor-specific information                             |
+| 0f:87:08:00:46               | TV (`0`)                   | Broadcast (`f`)            | `Device Vendor ID`              | 08:00:46                         | Reports vendor ID 08:00:46                                       |
+| b8:83                        | Playback Device 3 (`b`)    | Playback Device 2 (`8`)             | `Give Physical Address`         | -                                | Requests physical address from all devices                       |
+| 0f:a0:08:00:46:00:08:00:00   | TV (`0`)                   | Broadcast (`f`)            | `Vendor Command with ID`        | 08:00:46:00:08:00:00             | Provides vendor-specific information                             |
+| 0f:a0:08:00:46:00:08:00:00   | TV (`0`)                   | Broadcast (`f`)            | `Vendor Command with ID`        | 08:00:46:00:08:00:00             | Provides vendor-specific information                             |
+| 5f:a0:08:00:46:00:0a:00      | Audio System (`5`)         | Broadcast (`f`)            | `Vendor Command with ID`        | 08:00:46:00:0a:00                | Provides vendor-specific information                             |
+| 5f:84:10:00:05               | Audio System (`5`)         | Broadcast (`f`)            | `Report Physical Address`       | 10:00:05                         | Reports physical address 10:00 with device type 5                |
+| 5f:87:08:00:46               | Audio System (`5`)         | Broadcast (`f`)            | `Device Vendor ID`              | 08:00:46                         | Reports vendor ID 08:00:46                                       |
+| 5f:87:08:00:46               | Audio System (`5`)         | Broadcast (`f`)            | `Device Vendor ID`              | 08:00:46                         | Reports vendor ID 08:00:46                                       |
+| 5f:84:10:00:05               | Audio System (`5`)         | Broadcast (`f`)            | `Report Physical Address`       | 10:00:05                         | Reports physical address 10:00 with device type 5                |
+| 5f:87:08:00:46               | Audio System (`5`)         | Broadcast (`f`)            | `Device Vendor ID`              | 08:00:46                         | Reports vendor ID 08:00:46                                       |
+| 5f:87:08:00:46               | Audio System (`5`)         | Broadcast (`f`)            | `Device Vendor ID`              | 08:00:46                         | Reports vendor ID 08:00:46                                       |
+
