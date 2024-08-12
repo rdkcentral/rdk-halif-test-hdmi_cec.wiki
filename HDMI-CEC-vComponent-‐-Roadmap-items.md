@@ -182,6 +182,7 @@ cec_responses:
 
 **command:** The CEC command being sent via HdmiCecTx.
 **responses:** A list of potential responses that could be triggered by the command.
+
 **type:** A label describing the type of response (e.g., power_status, active_source_ack).
 **loop_devices:**
 - **true:** The response will be applied to all devices in the device map.
